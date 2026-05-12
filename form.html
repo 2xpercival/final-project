@@ -1,0 +1,107 @@
+<head>
+<link rel="stylesheet" href="css/style.css">
+
+
+
+
+</head>
+<body>
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Тест Minecraft</title>
+</head>
+
+<body style="background: linear-gradient(to right, #ff9966, #ff5e62); color: white; text-align: center;">
+
+<nav style="background-color: rgba(0,0,0,0.5); padding: 15px;">
+  <a href="index.html" style="color:white; margin:15px;">Главная</a>
+  <a href="gallery.html" style="color:white; margin:15px;">Галерея</a>
+  <a href="table.html" style="color:white; margin:15px;">Таблица</a>
+  <a href="form.html" style="color:white; margin:15px;">Тест</a>
+</nav>
+
+<h1>Тест по Minecraft</h1>
+
+<p>Проверь свои знания по игре Minecraft!</p>
+
+<!-- Вопрос 1 -->
+<h2>1. Кто создал Minecraft?</h2>
+
+<button onclick="checkAnswer(this, true)">Notch</button>
+<button onclick="checkAnswer(this, false)">Bill Gates</button>
+
+<!-- Вопрос 2 -->
+<h2>2. Какой моб взрывается?</h2>
+
+<button onclick="checkAnswer(this, true)">Creeper</button>
+<button onclick="checkAnswer(this, false)">Zombie</button>
+
+<!-- Вопрос 3 -->
+<h2>3. Как называется ад в Minecraft?</h2>
+
+<button onclick="checkAnswer(this, true)">Nether</button>
+<button onclick="checkAnswer(this, false)">End</button>
+
+<!-- Вопрос 4 -->
+<h2>4. Какой блок самый прочный?</h2>
+
+<button onclick="checkAnswer(this, true)">Bedrock</button>
+<button onclick="checkAnswer(this, false)">Wood</button>
+
+<!-- Результат -->
+<h2 id="score">Очки: 0</h2>
+
+<script>
+
+let points = 0;
+
+function checkAnswer(button, isCorrect) {
+
+  if (isCorrect) {
+
+    points++;
+
+    button.innerHTML = "✅ Правильно!";
+    button.style.backgroundColor = "#1e90ff";;
+
+    button.animate([
+      { transform: 'scale(1)' },
+      { transform: 'scale(1.2)' },
+      { transform: 'scale(1)' }
+    ], {
+      duration: 500
+    });
+
+  } else {
+
+    button.innerHTML = "❌ Неправильно!";
+    button.style.backgroundColor = "#ff4d4d";
+
+    button.animate([
+      { transform: 'translateX(0px)' },
+      { transform: 'translateX(-10px)' },
+      { transform: 'translateX(10px)' },
+      { transform: 'translateX(0px)' }
+    ], {
+      duration: 400
+    });
+
+  }
+
+  button.disabled = true;
+
+  document.getElementById("score").innerHTML = "Очки: " + points;
+}
+
+</script>
+
+<br><br>
+
+<footer style="background-color: rgba(0,0,0,0.5); padding: 15px;">
+  <p>© 2026 Minecraft Guide</p>
+</footer>
+
+</body>
+</html>
